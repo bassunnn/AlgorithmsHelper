@@ -1,0 +1,29 @@
+{
+  "name": "algorithms-helper",
+  "version": "1.0.0",
+  "description": "Десктоп-приложение для изучения структур данных, алгоритмов и паттернов собеседований на C#",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "dev:vite": "vite",
+    "build": "tsc && vite build",
+    "desktop": "concurrently -k \"npm:dev:vite\" \"wait-on http://localhost:5173 && node electron/launch.cjs --dev\"",
+    "start": "npm run build && node electron/launch.cjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "lucide-react": "^0.475.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.13.4",
+    "@types/react": "^19.0.6",
+    "@types/react-dom": "^19.0.4",
+    "@vitejs/plugin-react": "^4.3.4",
+    "concurrently": "^9.1.2",
+    "electron": "^35.0.0",
+    "typescript": "^5.7.3",
+    "vite": "^6.1.1",
+    "wait-on": "^8.0.2"
+  }
+}
